@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survei Kualitas & Integritas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003366;
+            --accent: #00A8E8;
+            --bg: #F4F7FE;
+            --white: #FFFFFF;
+            --text: #2D3748;
+            --border: #E2E8F0;
+            --star-empty: #CBD5E1;
+            --star-active: #FFD700;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0; padding: 0;
+            line-height: 1.6;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #002244 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 850px;
+            margin: 20px auto 0;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: justify;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -40px auto 60px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            background: #EBF8FF;
+            color: var(--primary);
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            border-left: 6px solid var(--accent);
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .form-group { margin-bottom: 25px; }
+        label { display: block; font-weight: 600; margin-bottom: 10px; font-size: 15px; }
+
+        .input-text, select {
+            width: 100%; padding: 12px; border: 2px solid var(--border);
+            border-radius: 10px; font-family: inherit; box-sizing: border-box;
+            font-size: 14px; outline: none;
+        }
+
+        .radio-group { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 5px; }
+        .radio-item { display: flex; align-items: center; gap: 8px; cursor: pointer; font-      size: 14px; }
+
+        /* STAR RATING STYLE */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+        .star-rating input { display: none; }
+        .star-rating label {
+            font-size: 32px;
+            color: var(--star-empty);
+            cursor: pointer;
+            transition: color 0.2s;
+            margin-bottom: 0;
+        }
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: var(--star-active);
+        }
+
+        .btn-submit {
+            width: 100%; padding: 20px; background: var(--primary);
+            color: white; border: none; border-radius: 12px;
+            font-size: 18px; font-weight: 700; cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+.footer-text {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #4A5568;
+    border-top: 1px solid #E2E8F0;
+}
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div style="margin-bottom: 20px;">
+        <img src="logo Gabungan.PNG" alt="Logo KOMDIGI BerAKHLAK" style="max-width: 600px; width: 100%; height: auto; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.1));">
+</div>
+    
+    <h1>Survei Persepsi Kualitas dan Integritas Pelayanan Publik</h1>
+    <h3 style="font-weight: 400; opacity: 0.9;">Loka Monitor Spektrum Frekuensi Radio Ambon</h3>
+    <div class="intro-card">
+        <p><strong>Yth. Bapak/Ibu Pengguna Layanan Publik Pelayanan Perizinan SFR, SOR dan Sertifikasi/Alat Perangkat</strong></p>
+        <p>Dalam rangka peningkatan kinerja pelayanan publik di lingkungan Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital, kami bermaksud melakukan Survei Kualitas dan Integritas Pelayanan Perizinan Spektrum Frekuensi Radio, Sertifikasi Operator Radio dan Sertifikasi Perangkat/Alat Telekomunikasi. Kami menjamin kerahasiaan atas informasi yang Bapak/Ibu berikan dalam survei ini, Pengisian survei ini hanya membutuhkan waktu sekitar 5 menit.</p>
+
+</p>
+Atas perhatian dan kerja sama yang baik diucapkan terima kasih.
+</p>
+    </div>
+</div>
+
+<div class="container">
+    <form id="survey-form">
+        <input type="hidden" name="ip_address" id="ip_address">
+
+        <div class="section-title">DATA RESPONDEN</div>
+        <div class="card">
+            <div class="form-group">
+                <label>Nama Responden</label>
+                <input type="text" name="nama" class="input-text" required>
+            </div>
+            <div class="form-group">
+                <label>Perusahaan (Jika Perorangan Tidak Perlu Diisi)</label>
+                <input type="text" name="perusahaan" class="input-text">
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div class="form-group">
+                    <label>Nomor Telepon/HP</label>
+                    <input type="tel" name="telepon" class="input-text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" class="input-text" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="kelamin" value="Laki-Laki" required> Laki-Laki</label>
+                    <label class="radio-item"><input type="radio" name="kelamin" value="Perempuan"> Perempuan</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Usia</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="usia" value="< 20 tahun" required> < 20 tahun</label>
+                    <label class="radio-item"><input type="radio" name="usia" value="20 - 30 tahun"> 20 - 30 tahun</label>
+                    <label class="radio-item"><input type="radio" name="usia" value="31 - 50 tahun"> 31 - 50 tahun</label>
+                    <label class="radio-item"><input type="radio" name="usia" value="> 50 tahun"> > 50 tahun</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Pendidikan Terakhir</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="pendidikan" value="SD" required> SD</label>
+                    <label class="radio-item"><input type="radio" name="pendidikan" value="SMP"> SMP</label>
+                    <label class="radio-item"><input type="radio" name="pendidikan" value="SMA"> SMA</label>
+                    <label class="radio-item"><input type="radio" name="pendidikan" value="Diploma"> Diploma</label>
+                    <label class="radio-item"><input type="radio" name="pendidikan" value="S1"> S1</label>
+                    <label class="radio-item"><input type="radio" name="pendidikan" value="S2"> S2</label>
+                    <label class="radio-item"><input type="radio" name="pendidikan" value="S3"> S3</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Layanan yang diterima :</label>
+                <select name="layanan" class="input-text" required>
+                    <option value="">-- Pilih Layanan --</option>
+                    <option value="ISR">Izin Stasiun Radio (ISR)</option>
+                    <option value="SOR">Sertifikasi Operator Radio (REOR, IAR, IKRAP)</option>
+                    <option value="Sertifikasi Perangkat">Sertifikasi Perangkat/Alat Telekomunikasi</option>
+                </select>
+            </div>
+        </div>
+
+    <div class="intro-card">
+    <div class="section-title">
+        <p></strong>Pada bagian ini, kami akan meminta pendapat Saudara mengenai beberapa hal terkait Kualitas Penyelenggaraan Pelayanan Perizinan Spektrum Frekuensi Radio (SFR), Sertifikasi Operator Radio (SOR) dan Sertifikasi Perangkat/Alat Telekomunikasi.</strong></p>
+
+        <p>Berilah nilai bintang antara 1 sampai dengan 4 pada setiap pertanyaan, dimana semakin banyak bintang menunjukan bahwa kualitas pelayanan pada unit layanan ini sangat baik (4 bintang = Sangat Baik, 3 bintang = Baik, 2 bintang = Cukup Baik, 1 bintang = Kurang Baik).</p>
+</div>
+        <div class="section-title">BAGIAN I: KUALITAS PELAYANAN (Skala 4 Bintang)</div>
+        <div class="card">
+            <script>
+                const qK = [
+"Bagaimana kejelasan informasi persyaratan pelayanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi yang disampaikan baik melalui media elektronik maupun non elektronik ?", 
+"Bagaimana kemudahan sistem, prosedur dan mekanisme pelayanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi ?", 
+"Bagaimana ketepatan waktu penyelesaian Pelayanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi ?", 
+"Bagaimana kesesuaian pengenaan tarif PNBP SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi ?", 
+"Bagaimana kesesuaian Produk Pelayanan dengan jenis layanan yang diberikan ?", 
+"Bagaimana kompetensi/kemampuan Petugas Pelayanan ?", 
+"Bagaimana penerapan budaya 5 S (Senyum, Sapa, Salam, Sopan, Santun) Petugas Pelayanan ?", 
+"Bagaimana Sarana Prasarana (Loket Pelayanan, Contact Center, dan Sistem pendukung lainnya) Layanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunika ?", 
+"Bagaimana penanganan layanan konsultasi, asistensi, serta pengaduan dan saran pelayanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi ?"
+                ];
+                qK.forEach((q, i) => {
+                    document.write(`
+                        <div class="form-group">
+                            <label>${i+1}. ${q}</label>
+                            <div class="star-rating">
+                                ${[4,3,2,1].map(n => `<input type="radio" name="q${i+1}" id="q${i+1}_${n}" value="${n}" required><label for="q${i+1}_${n}">★</label>`).join('')}
+                            </div>
+                        </div>
+                    `);
+                });
+            </script>
+            <div class="form-group" style="margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px;">
+                <label>Silahkan sampaikan saran atau komentar Anda agar kami dapat lebih meningkatkan Kualitas Pelayanan Perizinan SFR, SOR, dan Sertifikasi Perangkat dan Alat Telekomunikasi :</label>
+                <textarea name="saran_kualitas" class="input-text" rows="4"></textarea>
+            </div>
+        </div>
+
+<div class="section-title">
+        <p></strong>Pada bagian ini, kami akan meminta pendapat Saudara mengenai beberapa hal terkait Integritas Penyelenggaraan Pelayanan Perizinan Spektrum Frekuensi Radio, Sertifikat Operator Radio dan Sertifikat Perangkat dan Alat Telekomunikasi.</strong></p>
+
+        <p>Berilah Nilai Bintang antara 1 sampai dengan 10 pada setiap pernyataan, dimana semakin banyak bintang menunjukan bahwa penyelenggaraan pelayanan semakin berintegritas / tidak terdapat penyimpangan pelayanan pada unit layanan ini. (10 bintang = Sangat Setuju sampai dengan 1 bintang = Sangat Tidak Setuju).</p>
+</div>
+
+        <div class="section-title">BAGIAN II: INTEGRITAS PELAYANAN (Skala 10 Bintang)</div>
+        <div class="card">
+            <script>
+                const qI = [
+"Bagaimana kejelasan informasi persyaratan pelayanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi yang disampaikan baik melalui media elektronik maupun non elektronik ?", 
+"Bagaimana pendapat Saudara bahwa tidak ada pelayanan diluar prosedur/kecurangan dalam pelayanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi ?", 
+"Bagaimana pendapat Saudara bahwa tidak ada penerimaan imbalan hadiah/uang/barang/fasilitas diluar ketentuan yang berlaku dalam pelayanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi ?", 
+"Bagaimana pendapat Saudara bahwa tidak ada pungutan diluar biaya/tarif (PNBP) yang telah ditetapkan dalam pelayanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi ?", 
+"Bagaimana pendapat Saudara bahwa tidak ada percaloan/perantara tidak resmi dalam pelayanan SFR/SOR/Sertifikasi Perangkat dan Alat Telekomunikasi ?"
+                ];
+                qI.forEach((q, i) => {
+                    document.write(`
+                        <div class="form-group">
+                            <label>${i+1}. ${q}</label>
+                            <div class="star-rating">
+                                ${[10,9,8,7,6,5,4,3,2,1].map(n => `<input type="radio" name="i${i+1}" id="i${i+1}_${n}" value="${n}" required><label for="i${i+1}_${n}">★</label>`).join('')}
+                            </div>
+                        </div>
+                    `);
+                });
+            </script>
+            <div class="form-group">
+                <label>Silahkan sampaikan saran atau komentar Anda agar kami dapat lebih meningkatkan Integritas Pelayanan Perizinan SFR, SOR dan Sertifikasi Perangkat dan Alat Telekomunikasi :</label>
+                <textarea name="saran_integritas" class="input-text" rows="4"></textarea>
+            </div>
+        </div>
+
+<button type="submit" id="submit-btn" class="btn-submit">KIRIM TANGGAPAN</button>
+    </form>
+
+    <div style="text-align: center; padding: 40px 20px; margin-top: 20px; color: #718096; font-size: 13px; border-top: 1px solid #E2E8F0;">
+        Copyright By : Sarana Prasarana Monitoring dan Layanan Loka Ambon
+    </div>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbw-tcK9Mxgum1rvwu4wQDgkNLp40DK2zREPbM8choj4fq_m9ZTHvwwGQesAhU64MRa6/exec';
+    const form = document.getElementById('survey-form');
+    const btn = document.getElementById('submit-btn');
+    const ipInput = document.getElementById('ip_address');
+// Ambil IP Address saat halaman dibuka
+window.addEventListener('load', () => {
+    fetch('https://api.ipify.org?format=json')
+        .then(response => response.json())
+        .then(data => {
+            ipInput.value = data.ip;
+        })
+        .catch(error => {
+            console.error('Gagal mengambil IP:', error);
+            ipInput.value = "IP tidak terdeteksi";
+        });
+});
+
+form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerHTML = "Sedang Mengirim...";
+
+fetch(scriptURL, { 
+            method: 'POST', 
+            body: new FormData(form),
+            mode: 'no-cors' // Tambahkan baris ini
+        })
+            .then(response => {
+                alert('Terima kasih! Tanggapan Anda telah berhasil disimpan.');
+                btn.disabled = false;
+                btn.innerHTML = "KIRIM TANGGAPAN";
+                form.reset();
+                window.scrollTo(0,0);
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                alert('Terjadi kesalahan. Pastikan internet aktif.');
+                btn.disabled = false;
+                btn.innerHTML = "KIRIM TANGGAPAN";
+            });
+    });
+</script>
+
+</body>
+</html>
